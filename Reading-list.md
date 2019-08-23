@@ -27,7 +27,7 @@ PDFs that are interesting, and maybe some comments on one or the other.
 ## Other
 * [MaxSAT Solving with SAT Oracles](http://materials.dagstuhl.de/files/15/15171/15171.JoaoMarques-Silva1.Slides.pdf)
 
-# QBF/QSAT
+# QBF/QSAT ("SAT with quantifiers")
 
 ## Resolution proofs
 
@@ -82,3 +82,38 @@ Counterexample Guided Refinement](https://www.wklieber.com/papers/qbf-cegar-sat-
 * [Exploiting Structure in an AIG Based QBF Solver](https://abs.informatik.uni-freiburg.de/papers/2009/PS_2009b.pdf)
 * Are Short Proofs Narrow? QBF Resolution is not Simple.
 * [Clause/Term Resolution and Learning in the Evaluation of Quantified Boolean Formulas](https://arxiv.org/pdf/1111.0860.pdf)
+
+# Model Checking ("SAT through time")
+
+# Reactive Synthesis ("SAT with quantifiers through time")
+
+# Other
+
+## Function decomposition
+
+* [QBF-Based Boolean Function Bi-Decomposition](https://arxiv.org/pdf/1112.2313.pdf)
+* [Bi-Decomposing Large Boolean Functions via Interpolation and Satisfiability Solving](https://www.csie.ntu.edu.tw/~b91076/spartan/About_Me_files/dac08-bd.pdf)
+* [An Algorithm for Bi-Decomposition of Logic Functions](http://web.cecs.pdx.edu/~mperkows/PerkowskiGoogle/an-algorithm-for-bi.pdf)
+
+## Set covering / logic minimization (TODO: find links)
+
+* Implicit Prime Cover Computation: An Overview
+* A New Viewpoint on Two-Level Logic Minimization
+* Multiple-Valued Logic Minimization for PLA Synthesis
+* SAT-Based Optimization with Don’t-Cares Revisited
+* An Efficient Heuristic Approach to Solve the Unate Covering Problem
+* On Solving Covering Problems
+* Two-level logic minimization: an overview
+
+## Quantifiers in SMT
+
+* Complete instantiation for quantified formulas in Satisfiability Modulo Theories
+
+# Constraint Solving
+
+* [Scheduling and SAT](http://web.emn.fr/x-info/cpaior-2012/uploads/slides%20master%20class/5-scheduling-Hebrard.pdf)
+* [Global Constraint Catalog: cumulative](https://sofdem.github.io/gccat/gccat/Ccumulative.html)
+* [Edge Finding Filtering Algorithm for Discrete Cumulative Resources in O(kn log n)](http://vilim.eu/petr/cp2009.pdf)
+* [Simple and Scalable Time-Table
+Filtering for the Cumulative Constraint](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf)
+
