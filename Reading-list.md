@@ -5,7 +5,19 @@ PDFs that are interesting, and maybe some comments on one or the other.
 * [Inprocessing Rules](https://www.cs.helsinki.fi/u/mjarvisa/papers/jarvisalo-heule-biere.ijcar12.pdf)
 * [Learning for Dynamic Subsumption](https://arxiv.org/pdf/0904.0029.pdf)
 
-## Unsat proofs
+## Unsat proofs (TODO: find links)
+* [Seminar decision procedures: Certification of SAT and unSAT proofs](https://www21.in.tum.de/teaching/decproc/SS16/material/1slides.pdf)
+* Blocked Clause Elimination
+* Everything You Always Wanted to Know About Blocked Sets (But Were Afraid to Ask)
+* Verifying RUP Proofs of Propositional Unsatisfiability
+* Verifying Refutations with Extended Resolution
+* DRAT-trim: Efficient Checking and Trimming Using Expressive Clausal Proof
+* Trimming while Checking Clausal Proofs
+* Efficient Certified RAT Verification
+* Super-Blocked Clauses / Local Redundancy in SAT: Generalizations of Blocked Clauses.
+* PRuning Through Satisfaction
+* What a Difference a Variable Makes
+* Short Proofs Without New Variables
 
 ## Unsat cores
 
@@ -17,7 +29,10 @@ PDFs that are interesting, and maybe some comments on one or the other.
 * [Craig Interpolation in SAT and SMT](http://satsmt2014.forsyte.at/files/2014/01/interpolation_philipp.pdf)
 * [DRUPing for Interpolants](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD14/proceedings/19_gurfinkel.pdf)
 
-## Sampling and counting
+## Sampling and counting (TODO: find links)
+* On Parallel Scalable Uniform SAT Witness Generation
+* Algorithms for Propositional Model Counting
+* Improving implementation of SLS solvers for SAT and new heuristics for k-SAT with long clauses
 
 ## Symmetries and graphs
 * [On the Quest for an Acyclic Graph](http://sat.inesc-id.pt/~mikolas/rcra-cyc-slides.pdf)
@@ -85,7 +100,18 @@ Counterexample Guided Refinement](https://www.wklieber.com/papers/qbf-cegar-sat-
 
 # Model Checking ("SAT through time")
 
+* [SAT-Based Model Checking](http://satsmt2014.forsyte.at/files/2014/01/slidesSatBasedMc.pdf)
+* K-Induction without Unrolling
+* Checking Safety by Inductive Generalization of Counterexamples to Induction
+* Better Generalization in IC3
+
 # Reactive Synthesis ("SAT with quantifiers through time")
+
+* SAT-Based Methods for Circuit Synthesis
+* Demiurge: A SAT-Based Synthesis Tool
+* AbsSynthe: abstract synthesis from succinct safety specifications
+* SAT-Based Synthesis Methods for Safety Specs
+* A SAT-Based Counterexample Guided Method for Unbounded Synthesis
 
 # Other
 
@@ -109,11 +135,14 @@ Counterexample Guided Refinement](https://www.wklieber.com/papers/qbf-cegar-sat-
 
 * Complete instantiation for quantified formulas in Satisfiability Modulo Theories
 
-# Constraint Solving
+## Machine Learning
+* [End-to-End Differentiable Proving](https://arxiv.org/pdf/1705.11040.pdf)
+* [DeepProbLog: Neural Probabilistic Logic Programming](https://arxiv.org/pdf/1805.10872.pdf)
+
+## Constraint Solving
 
 * [Scheduling and SAT](http://web.emn.fr/x-info/cpaior-2012/uploads/slides%20master%20class/5-scheduling-Hebrard.pdf)
 * [Global Constraint Catalog: cumulative](https://sofdem.github.io/gccat/gccat/Ccumulative.html)
 * [Edge Finding Filtering Algorithm for Discrete Cumulative Resources in O(kn log n)](http://vilim.eu/petr/cp2009.pdf)
 * [Simple and Scalable Time-Table
 Filtering for the Cumulative Constraint](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf)
-
