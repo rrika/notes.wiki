@@ -1,3 +1,3 @@
 Going to keep drafts for things I want to write here, etc.
 
-[Link test](https://github.com/rrika/notes/wiki/Example-second-page)
+[Reading list](https://github.com/rrika/notes/wiki/Reading-list)
