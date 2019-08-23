@@ -1,5 +1,32 @@
 PDFs that are interesting, and maybe some comments on one or the other.
 
+# SAT
+
+* [Inprocessing Rules](https://www.cs.helsinki.fi/u/mjarvisa/papers/jarvisalo-heule-biere.ijcar12.pdf)
+* [Learning for Dynamic Subsumption](https://arxiv.org/pdf/0904.0029.pdf)
+
+## Unsat proofs
+
+## Unsat cores
+
+* [A Scalable Algorithm for Minimal Unsatisfiable Core Extraction](https://arxiv.org/pdf/cs/0605085.pdf)
+* [AMUSE: A Minimally-Unsatisfiable Subformula Extractor](https://web.eecs.umich.edu/~karem/papers/Oh-DAC04.pdf)
+* [Approximating minimal unsatisfiable subformulae by means of adaptive core search](https://core.ac.uk/download/pdf/81143640.pdf)
+
+## Interpolants
+* [Craig Interpolation in SAT and SMT](http://satsmt2014.forsyte.at/files/2014/01/interpolation_philipp.pdf)
+* [DRUPing for Interpolants](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD14/proceedings/19_gurfinkel.pdf)
+
+## Sampling and counting
+
+## Symmetries and graphs
+* [On the Quest for an Acyclic Graph](http://sat.inesc-id.pt/~mikolas/rcra-cyc-slides.pdf)
+* [Symmetry and Satisfiability: An Update](http://alcom.ee.ntu.edu.tw/system/privatezone/meetingfile/201210041839101.pdf)
+* [The Quest for Perfect and Compact Symmetry Breaking for Graph Problems](https://www.cs.utexas.edu/~marijn/talks/synasc16-talk.pdf)
+
+## Other
+* [MaxSAT Solving with SAT Oracles](http://materials.dagstuhl.de/files/15/15171/15171.JoaoMarques-Silva1.Slides.pdf)
+
 # QBF/QSAT
 
 ## Resolution proofs
