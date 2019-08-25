@@ -1,9 +1,10 @@
-Going to keep drafts for things I want to write here, etc.
+### Drafts / Work-in-progress
 
-[Reading list](https://github.com/rrika/notes/wiki/Reading-list)
+* [Reading list](https://github.com/rrika/notes/wiki/Reading-list)
+* [Visibility](https://github.com/rrika/notes/wiki/Visibility)
 
-Topics I'm thinking about writing about:
-* How vbsp/vvis work, and about Plücker coordinates
+### Ideas for topics to write about
+
 * Compilers: About range tracking
 * Compilers: About demanded bits analysis
 * Compilers: Linearization for GPUs
