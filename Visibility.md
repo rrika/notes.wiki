@@ -1,4 +1,4 @@
-### Algorithm in vvis
+## Algorithm in vvis
 
 [vvis source code](https://github.com/ValveSoftware/source-sdk-2013/tree/master/mp/src/utils/vvis)
 
@@ -60,3 +60,24 @@ BuildClusterTable
 CalcVisibleFogVolumes
 CalcDistanceFromLeavesToWater
 ```
+
+## Using Plücker coordinates
+
+Note: I haven't read all of these, this is just the contents of my downloads folder
+
+### Reading on visibility itself
+- [Visibility Computations in Densely Occluded Polyhedral Environments](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1992/CSD-92-708.pdf)
+- [Stabbing Oriented Convex Polygons in Randomized O(n²) Time](https://pdfs.semanticscholar.org/bc85/202f4fbbf309a0b9bbd97432ffede40dbe55.pdf)
+- [FAST AND ACCURATE VISIBILITY PREPROCESSING](https://open.uct.ac.za/bitstream/handle/11427/11412/thesis_sci_2003_nirenstein_s.pdf)
+- [Cell to Cell Visibility in PVS Systemen](https://www.hni.uni-paderborn.de/fileadmin/Fachgruppen/Algorithmen/Lehre/Vorlesungsarchiv/SS2011/Methoden_der_Algorithmischen_Geometrie/perlenWS07.pdf#page=139)
+
+### Reading on Fourier-Motzkin, Double Description, etc.
+- [Wikipedia: Fourier–Motzkin elimination](https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination)
+- [Lectures on Convex Sets](https://www.fmf.uni-lj.si/~lavric/lauritzen.pdf)
+- [The Pandore Compiler](https://hal.inria.fr/inria-00074208/PS/RR-2467.ps)
+- [Scanning parameterized polyhedron using
+Fourier-Motzkin elimination](http://web.cs.ucla.edu/~pouchet/lectures/lefur.cpe.96.pdf)
+- [Complexity Estimates for Fourier-Motzkin Elimination](https://arxiv.org/pdf/1811.01510.pdf)
+- [Double Description Method Revised](ftp://ftp.math.tu-berlin.de/pub/Lehre/LinOpt/WS06/Uebung15.11.06/fukuda96double.pdf)
+- [Polyhedral Computation: The Double Description Algorithm](http://www.lab2.kuis.kyoto-u.ac.jp/~avis/courses/pc/2010/notes/lec5.pdf)
+- [Conflict Resolution](http://www.cs.man.ac.uk/~tsiskarn/pdf/CRA.pdf)
