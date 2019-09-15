@@ -5,16 +5,15 @@
 
 ### Ideas for topics to write about
 
-* Compilers: About range tracking
+* [Compilers: About range tracking](https://github.com/rrika/notes/wiki/Range-tracking)
 * Compilers: About demanded bits analysis
-* Compilers: Linearization for GPUs
+* [Compilers: Linearization for GPUs](https://github.com/rrika/notes/wiki/Linearization)
 * Some thoughts about rectangle packing
 * What kinds of optimizations on data flow graphs do frameworks like TensorFlow offer?
 
 ### Demanded bit propagator for addition
 
-TODO: get this into llvm at some point
-it's probably hard to argue for the usefulness of this
+TODO: get this into llvm at some point, though it's probably hard to argue for the usefulness
 
 ```diff
 diff --git a/lib/Analysis/DemandedBits.cpp b/lib/Analysis/DemandedBits.cpp
