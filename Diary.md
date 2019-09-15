@@ -1,8 +1,10 @@
 
 Diary for the tech stuff I'm up to.
 
-## 13 Sep 2019
+## 14 Sep 2019
+Finally figured out why I couldn't get rid of the window decoration around Firefox. I launched xfce through xfce4-session instead of startxfce4, meaning XDG_CURRENT_DESKTOP doesn't get set and Firefox checks that against a whitelist.
 
+## 13 Sep 2019
 Now knowing that my ECP5 can be reconfigured while it's running I was thinking of possible applications or interesting projects around that. I don't know nextpnr's exact feature set yet but I assume I'll have to add some myself. I know you can restrict elements to be or not be in certain locations but I don't know how to make a subset of them be placed in the exact same position they were in a previous run (while not biasing it in a way that is optimal for the first configuration and worse for the second one).
 
 I looked around the sources and UI and found that (unlike for the iCE40) the graphical overview had all the boxes but none of the connections. "I could add that maybe??" I thought. I'd need to have an idea where to put all the graphical elements though. I started looking at the pdfs and what the vendor tools (Diamond) do and what it looks like for iCE40. Diamond just draws one big switchbox rectangle and four smaller rectangles for pairs of LUTs, and most connections go through there. I was wondering if I can find some hidden structure in there. The pins in each of the four sets {A0, A1, A2, A3, B4, B5, B6, B7}, {B0, B1, B2, B3, A4, A5, A6, A7}, {C0, C1, C2, C3, D4, D5, D6, D7}, {D0, D1, D2, D3, C4, C5, C6, C7} have similar sets of sources but I can't see a way yet to use that information to make a better visualization. I also felt there's gotta be a better way to than load all that knowledge about the design space into my head, decide on one layout I like and distill it back into some hard to read C expressions. No one can reuse that. Also, shouldn't it be possible to find a nice arrangement of switchboxes and other visual elements automatically? I feel there's some optimization problem here but I don't know how to put it.
