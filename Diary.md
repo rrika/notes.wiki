@@ -13,6 +13,11 @@ Even not knowing the exact positions of the wires, I patched nextpnr to draw a r
 
 Paralyzed by the decision to do the yakshave of writing a DSL and/or layout tool for FPGA wirings or just take the easy route this time I stopped for the day. Wish I had more to show for this day, and more clarity in my head.
 
-
 ## 12 Sep 2019
 I finally got frustrated enough with the lack of storage on my Android phone that I tried to figure out what's wrong. I connected with adb, poked around with some tools (`sm`, `cmd`, `pm`, `dumpsys` and `logcat`). As it turns out Android will try to free up memory before moving any app when memory is low, and falls over when it tries. I reported it [here](https://issuetracker.google.com/issues/140956414). This bug is in master and has been since last year, I don't know how no one noticed until now.
+
+## 10 Sep 2019
+Someone joked about making a compiler targeting Excel. I felt inspired to try for an hour. [Source code](https://gist.github.com/rrika/bc24d4e57791a6a46be0aab9dc371a5a). It doesn't handle nested loops but maybe I'll add that some time.
+
+## 7 Nov 2018
+I have some WH1000-XM2 noise cancelling headphones and was wondering how to control them via bluetooth (as the Android app does). I encountered some [weird behavior](https://twitter.com/rrika9/status/1060270708822106113) from pybluetooth and/or the linux bluetooth stack. Some queries to list what a device can do will return an empty list unless you pass magic values. By reading the decompiled Headphone Companion App I learned enough about the protocol to be able to [query the current volume](https://gist.github.com/rrika/4a4aefd420bee57ad32349128dfc1327).
