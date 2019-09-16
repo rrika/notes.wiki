@@ -1,3 +1,5 @@
+* [Tech diary](https://github.com/rrika/notes/wiki/Diary)
+
 ### Drafts / Work-in-progress
 
 * [Reading list](https://github.com/rrika/notes/wiki/Reading-list)
