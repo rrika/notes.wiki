@@ -1,6 +1,16 @@
 
 Diary for the tech stuff I'm up to.
 
+## 15 Sep 2019
+Another evening I try to figure out how to speak pcie to my FPGA. I borrowed [some code from whitequark](https://github.com/whitequark/Yumewatari) but it won't establish a connection in my setup. The connecting LED flickers, my laptop becomes unresponsive until I reset the board. The project comes with some debug output that shows its way through the state machine, so I enhanced it with some extra information: the exact received words in certain states, and the values of four counters for how many TS1 and TS2 (fixed-sized pcie packets sent repeatedly during what they call "training") the circuit has ever sent or received.
+```
+received    TS1: 230572519
+received    TS2:         0
+transmitted TS1:   1004614
+transmitted TS2: 308799201
+```
+I seem to never receive TS2 from my laptop. I have a theory that is… my laptop doesn't ever receive anything, so it just stays in the first stage forever, sending TS1. Idk how to diagnose this, dmesg is empty, the entire process is probably handled in a way the laptop CPU doesn't even notice (other than getting DoSed).
+
 ## 14 Sep 2019
 Finally figured out why I couldn't get rid of the window decoration around Firefox. I launched xfce through xfce4-session instead of startxfce4, meaning XDG_CURRENT_DESKTOP doesn't get set and Firefox checks that against a whitelist.
 
