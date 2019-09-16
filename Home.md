@@ -2,12 +2,12 @@
 
 * [Reading list](https://github.com/rrika/notes/wiki/Reading-list)
 * [Visibility](https://github.com/rrika/notes/wiki/Visibility)
+* [Compilers: About range tracking](https://github.com/rrika/notes/wiki/Range-tracking)
+* [Compilers: Linearization for GPUs](https://github.com/rrika/notes/wiki/Linearization)
 
 ### Ideas for topics to write about
 
-* [Compilers: About range tracking](https://github.com/rrika/notes/wiki/Range-tracking)
 * Compilers: About demanded bits analysis
-* [Compilers: Linearization for GPUs](https://github.com/rrika/notes/wiki/Linearization)
 * Some thoughts about rectangle packing
 * What kinds of optimizations on data flow graphs do frameworks like TensorFlow offer?
 
