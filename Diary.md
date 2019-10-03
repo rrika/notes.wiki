@@ -1,6 +1,25 @@
 
 Diary for the tech stuff I'm up to.
 
+## 3 Oct 2019
+As you might already know, one of my goals is to make my own GPU. I'm very ambitious and I need to be careful to set achievable goals, to make a series of progressively more complex designs instead of jumping right to the final one.
+
+So what parts of a GPU are optional? Vertex shaders are optional, you can precompute their work on the CPU. Fragment shaders are optional, you can just use combiners instead: a fixed number of texture inputs and vertex colors and predefined ways to combine them (eg. multiplication). Actually, you can also skip textures too, just write your UVs + texture ID to a buffer and later run a fullscreen pass that does all the texture lookups. Index buffers are optional (though not too hard to add and useful). You can also do without a depth buffer. Was it PS1 or PS2 that required the users to sort their triangles ahead of time? I think generation of UVs is the only feature after cutting which the advantage of a dedicated hardware unit becomes questionable. 
+
+I already wrote a [rasterizer 1-2 years ago](https://gist.github.com/rrika/12bcfbdca6e6e6a1ddd2b20472e22d33) in Verilog before I had an FPGA, I ported it to my ECP5 later, with transmission of the framebuffer via serial and then UDP. It had nice [glitchy graphics](https://twitter.com/rrika9/status/1111449517566640130) when I was still working on some bugs :D. I was trying to figure out how to use the block ram on the chip, and it was easier to just render the image in slices just big enough to fit my memory. In theory I should have about 2mb on there (and 1GB more if I use the dram) but I messed up. And of course tiled rendering IS a thing but not at that scale.
+
+I think the issue was related to there being [narrow criteria when yosys can map an array to bram](https://github.com/YosysHQ/yosys/blob/master/techlibs/ecp5/bram.txt), one of which is the number of ports (coresponding to the the maximum number of simultaneous accesses/addresses). I was just slightly above the limit  of two ports, with both the rasterizer writing into it (1 access to 4 bits), and scanout reading from it (2 accesses to 4 bits). The reason was that my serial connection wants its input data in units of 8.
+
+This time I'll use [nmigen](https://github.com/m-labs/nmigen). I was looking for an excuse to learn [Chisel](https://www.chisel-lang.org/) (and consequently Scala) but to not change take on too many challenges at once I'll stick to the familiar thing (as using nmigen roughly feels like using a Verilog AST builder, except less likely to stab you in the back). I created a repo for the project five days ago: [github.com/rrika/gpu](https://github.com/rrika/gpu). So far I tried starting with the simplest thing I could think of: texture sampling with bilinear interpolation (yeah, yeah, I know it's too far ahead on the roadmap, I shouldn't). The math required is little more than: 
+```
+bilinear_interp(a, b, c, d, t, u):
+  ab = a + t*(b-a)
+  cd = c + t*(d-c)
+  return ab + u*(cd-ab)
+```
+But that already took me about [a hundred lines of code](https://github.com/rrika/gpu/blob/6b75f766644a75d058f371499a9dd3245dbdad3e/gpu/sample.py#L25) and way to long to write. I could just written down these formulas, but that would mean taking up gates for three multiplications and additions, when I could just reuse one generic x+i*(y-x) module across three cycles. I can't help but thinking about it. I asked a friend who wrote systemverilog for a living to try and do it with fewer lines but her code wasn't significantly shorter. It just seems to be the nature of this language.
+I don't want to start the yak-shave of writing my own HDL (compiler) but I might have a workaround I can do within nmigen. An object that represents the reusable part of the computation that I can call (as in python call) and that will set up the data flow automatically.
+
 ## 27 Sep 2019
 I tried running Lattice's sample PCIe code and it worked. So what's the difference between that and the migen code I'm trying to use? I used `ecpunpack --input file.bit --textcfg file.config` to turn it into something more readable and looked for DCU, and put the my config file next to it to compare.
 
