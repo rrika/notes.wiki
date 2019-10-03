@@ -23,8 +23,8 @@ I don't want to start the yak-shave of writing my own HDL (compiler) but I might
 It's still too soon to worry about drivers but last year, I tried to find a way to make Mesa give me its vertex buffers without having to recompile it: https://gist.github.com/rrika/ae0dc8fa1715421ceab92623b60e7781
 
 Some related links:
-[github.com/VerticalResearchGroup/miaow](https://github.com/VerticalResearchGroup/miaow) an implementation of AMDs ISA, only the compute portion though, so there's no rasterizer, etc.
-[github.com/asicguy/gplgpu](https://github.com/asicguy/gplgpu) I should check what they're up to
+- [github.com/VerticalResearchGroup/miaow](https://github.com/VerticalResearchGroup/miaow) an implementation of AMDs ISA, only the compute portion though, so there's no rasterizer, etc.
+- [github.com/asicguy/gplgpu](https://github.com/asicguy/gplgpu) I should check what they're up to
 
 ## 27 Sep 2019
 I tried running Lattice's sample PCIe code and it worked. So what's the difference between that and the migen code I'm trying to use? I used `ecpunpack --input file.bit --textcfg file.config` to turn it into something more readable and looked for DCU, and put the my config file next to it to compare.
