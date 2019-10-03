@@ -20,6 +20,12 @@ bilinear_interp(a, b, c, d, t, u):
 But that already took me about [a hundred lines of code](https://github.com/rrika/gpu/blob/6b75f766644a75d058f371499a9dd3245dbdad3e/gpu/sample.py#L25) and way to long to write. I could just written down these formulas, but that would mean taking up gates for three multiplications and additions, when I could just reuse one generic x+i*(y-x) module across three cycles. I can't help but thinking about it. I asked a friend who wrote systemverilog for a living to try and do it with fewer lines but her code wasn't significantly shorter. It just seems to be the nature of this language.
 I don't want to start the yak-shave of writing my own HDL (compiler) but I might have a workaround I can do within nmigen. An object that represents the reusable part of the computation that I can call (as in python call) and that will set up the data flow automatically.
 
+It's still too soon to worry about drivers but last year, I tried to find a way to make Mesa give me its vertex buffers without having to recompile it: https://gist.github.com/rrika/ae0dc8fa1715421ceab92623b60e7781
+
+Some related links:
+[github.com/VerticalResearchGroup/miaow](https://github.com/VerticalResearchGroup/miaow) an implementation of AMDs ISA, only the compute portion though, so there's no rasterizer, etc.
+[github.com/asicguy/gplgpu](https://github.com/asicguy/gplgpu) I should check what they're up to
+
 ## 27 Sep 2019
 I tried running Lattice's sample PCIe code and it worked. So what's the difference between that and the migen code I'm trying to use? I used `ecpunpack --input file.bit --textcfg file.config` to turn it into something more readable and looked for DCU, and put the my config file next to it to compare.
 
