@@ -1,3 +1,5 @@
+See also [diary entry of 5 Oct 2019](https://github.com/rrika/notes/wiki/Diary#5-oct-2019), and [github.com/rrika/yvis](https://github.com/rrika/yvis).
+
 ## Algorithm in vvis
 
 [vvis source code](https://github.com/ValveSoftware/source-sdk-2013/tree/master/mp/src/utils/vvis)
