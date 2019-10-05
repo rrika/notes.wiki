@@ -1,6 +1,14 @@
 
 Diary for the tech stuff I'm up to.
 
+## 5 Oct 2019
+A long while ago I was writing a converter of levels from [Sauerbraten/Cube 2](http://sauerbraten.org/) (octree-based) to [source engine](https://developer.valvesoftware.com/wiki/Category:Level_Design) (bsp-based). It kind of worked but had a critical flaw: Its exceeded [brush](https://developer.valvesoftware.com/wiki/Brush) limits or made the map compilation tools ([vbsp](https://developer.valvesoftware.com/wiki/VBSP)/[vvis](https://developer.valvesoftware.com/wiki/VVIS)) time out.
+
+For a while I tried to approach it from an algorithmic perspective. How to intelligently merge brushes before even submitting them to the map compiler? But I eventually got stuck and thought, what if I bypassed those tools, made my own bsp directly from the octree. That would only replace the vbsp portion, vvis would still run. But as I was thinking about all this I felt curious about vvis as well, and had some ideas to make it run faster that I wanted to try.
+
+I'm not going to write about this in detail just yet but I have put some links and notes on the [Visibility](https://github.com/rrika/notes/wiki/Visibility) page, and uploaded some code to [github.com/rrika/yvis](https://github.com/rrika/yvis). It takes a .prt file and runs (my understanding) of the vvis algorithm on it. The end goal however is to see whether I can use an [SMT](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories) approach to shortcut similar visibility queries, as well increase accuracy. And then add nice things like multi-threading, etc.
+
+
 ## 3 Oct 2019
 As you might already know, one of my goals is to make my own GPU. I'm very ambitious and I need to be careful to set achievable goals, to make a series of progressively more complex designs instead of jumping right to the final one.
 
