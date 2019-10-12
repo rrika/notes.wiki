@@ -9,6 +9,7 @@
 
 ### Ideas for topics to write about
 
+* Compilers: About waiting for memory accesses explicitly (on GPUs)
 * Compilers: About demanded bits analysis
 * Some thoughts about rectangle packing
 * What kinds of optimizations on data flow graphs do frameworks like TensorFlow offer?
