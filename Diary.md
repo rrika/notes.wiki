@@ -1,6 +1,12 @@
 
 Diary for the tech stuff I'm up to.
 
+## 14 Oct 2019
+I learned how to do JTAG from python and upload and launch an ECP5 bitstream. ([Demo](https://gist.github.com/rrika/47e7ba6c8eb5414aa49ea2e6e9d95d46)) I also learned how to use the JTAGG element (mentioned in the [FPGA Libraries Reference Guide](http://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/FPGA_Libraries_Reference_Guide_311.pdf) but unlike JTAGA through JTAGF not documented) to expose data through the JTAG interface. What's unintuitive: the data in signal is delayed relative to the shift signal. I wasn't sure whether my logic should be on the positive or negative edge of the JTAG clock but both seem to work? The clock stops one cycle after the last bit of data. ([Demo](https://gist.github.com/rrika/74ab1bd892f616ed715c870f927d260e))
+
+## 11 Oct 2019
+Note to self: On Linux, compare whether two file descriptors are the same using kcmp. Compare whether two descriptors are opposite ends of the same pipe by doing readlink("/proc/self/fd/<number>") and comparing the results.
+
 ## 5 Oct 2019
 A long while ago I was writing a converter of levels from [Sauerbraten/Cube 2](http://sauerbraten.org/) (octree-based) to [source engine](https://developer.valvesoftware.com/wiki/Category:Level_Design) (bsp-based). It kind of worked but had a critical flaw: Its exceeded [brush](https://developer.valvesoftware.com/wiki/Brush) limits or made the map compilation tools ([vbsp](https://developer.valvesoftware.com/wiki/VBSP)/[vvis](https://developer.valvesoftware.com/wiki/VVIS)) time out.
 
