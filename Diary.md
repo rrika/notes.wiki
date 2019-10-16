@@ -1,6 +1,9 @@
 
 Diary for the tech stuff I'm up to.
 
+## 15 Oct 2019
+Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, FPGAs can accelerate sparse matrix multiplication? I spent this evening reading about matrix multiplications.
+
 ## 14 Oct 2019
 I learned how to do JTAG from python and upload and launch an ECP5 bitstream. ([Demo](https://gist.github.com/rrika/47e7ba6c8eb5414aa49ea2e6e9d95d46)) I also learned how to use the JTAGG element (mentioned in the [FPGA Libraries Reference Guide](http://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/FPGA_Libraries_Reference_Guide_311.pdf) but unlike JTAGA through JTAGF not documented) to expose data through the JTAG interface. What's unintuitive: the data in signal is delayed relative to the shift signal. I wasn't sure whether my logic should be on the positive or negative edge of the JTAG clock but both seem to work? The clock stops one cycle after the last bit of data. ([Demo](https://gist.github.com/rrika/74ab1bd892f616ed715c870f927d260e))
 
