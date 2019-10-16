@@ -2,7 +2,35 @@
 Diary for the tech stuff I'm up to.
 
 ## 15 Oct 2019
-Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, FPGAs can accelerate sparse matrix multiplication? I spent this evening reading about matrix multiplications.
+Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, and FPGAs can accelerate sparse matrix multiplications. Sounds exciting, so I spent this evening reading about matrix multiplications.
+
+At work I was trying to come up with a way to automatically detect morton encoding/decoding, or more specifically, when the user tries to double space the bits in a number, or the reverse.
+```c
+z = a;
+z &= 0x5555;
+z = ((z >> 1) | z) & 0x3333;
+z = ((z >> 2) | z) & 0x0f0f;
+z = ((z >> 4) | z) & 0x00ff;
+// recognize as z = deinterleave(a) & 0xff
+```
+### Per-bit approach
+```
+originbit[a, a, i] = i
+originbit[b>>k, a, i] = originbit[a, a, i+k]
+originbit[b|c, a, i] = originbit[b, a, i] if knownzero[c, i]
+originbit[b&c, a, i] = originbit[b, a, i] if knownone[c, i]
+
+Then looking at originbit[z, a, i] for i 0..15, identify runs of numbers
+   x  x  x  x  x  x  x  x 14 12 10  8  6  4  2  0
+with a constant space like ^^^^^^^^^^^^^^^^^^^^^^.
+```
+### Compressed approach
+```
+regroup_step_from_expr[((a&k)|((a&k)>>m)] = regroup_step(a, k, m)
+    if k & (k>>m) == 0
+
+... I didn't think further than this ...
+```
 
 ## 14 Oct 2019
 I learned how to do JTAG from python and upload and launch an ECP5 bitstream. ([Demo](https://gist.github.com/rrika/47e7ba6c8eb5414aa49ea2e6e9d95d46)) I also learned how to use the JTAGG element (mentioned in the [FPGA Libraries Reference Guide](http://www.latticesemi.com/-/media/LatticeSemi/Documents/UserManuals/EI2/FPGA_Libraries_Reference_Guide_311.pdf) but unlike JTAGA through JTAGF not documented) to expose data through the JTAG interface. What's unintuitive: the data in signal is delayed relative to the shift signal. I wasn't sure whether my logic should be on the positive or negative edge of the JTAG clock but both seem to work? The clock stops one cycle after the last bit of data. ([Demo](https://gist.github.com/rrika/74ab1bd892f616ed715c870f927d260e))
