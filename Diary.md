@@ -16,7 +16,7 @@ z = ((z >> 4) | z) & 0x00ff;
 ### Per-bit approach
 ```
 originbit[a, a, i] = i
-originbit[b>>k, a, i] = originbit[a, a, i+k]
+originbit[b>>k, a, i] = originbit[b, a, i+k]
 originbit[b|c, a, i] = originbit[b, a, i] if knownzero[c, i]
 originbit[b&c, a, i] = originbit[b, a, i] if knownone[c, i]
 
