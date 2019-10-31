@@ -1,6 +1,82 @@
 
 Diary for the tech stuff I'm up to.
 
+## 30 Oct 2019
+The compiler I work on didn't simplify the data[i].y reads in this code:
+```c
+struct { int x, y; } data[2] = { <zero init> };
+data[0].x = <some value>;
+data[1].x = <some value>;
+int xx=0, yy=0;
+for (int i=0; i<2; i++)
+    xx+=data[i].x, yy+=data[i].y; // data[i].y always zero
+```
+
+### Current approach
+The reason was our method to match loads with stores. Consider this example:
+```c
+a[0] = 0;
+a[1] = 1;
+a[x] = 2;
+r = a[0] + a[1] + a[x];
+```
+First, the pointer expressions can be categorized by whether they will alias (overlap) or not.
+```
+Aliasing   a[0]  a[1]  a[x]
+    a[0]   yes   no    maybe
+    a[1]   no    yes   maybe
+    a[x]   maybe maybe yes
+```
+Then, knowledge of the values can be tracked through out the program, setting it where there's certain aliasing, clearing it where there's uncertain aliasing, maintaining it where there's no aliasing.
+```
+Knowledge  a[0] a[1] a[x]
+ a[0] = 0  0    --   --   // yes   no    no
+ a[1] = 1  0    1    --   // no    yes   no
+ a[x] = 2  --   --   2    // maybe maybe yes
+```
+The last line clears knowledge of a[0] and a[1] because it's not clear whether or not they get overwritten by a[x]=2. All in all this method saves one read:
+```c
+a[0] = 0;
+a[1] = 1;
+a[x] = 2;
+r = a[0] + a[1] + 2;
+```
+
+### Improvements
+For the original example this table would look like:
+```
+Knowledge data[0].y data[1].y data[i].y
+          --        --        --
+ init     0         --        --
+ init     0         0         --
+```
+If this was main memory it'd take an exhaustive check to see if for every value of `i` there's a corresponding write of 0. However, data is a local variable and, as in C, the source language considers reads of uninitialized memory to be undefined behavior (UB). It would be within its rights to compile
+```
+int data[10];
+data[i] = x;
+return data[j];
+```
+to `return x;` because that's what happens in the `i == j` scenario which is the only one that it has to consider because `i != j` would read uninitialized memory. With that, there are three improvements to make it all work:
+
+1. A distinction in alias analysis is needed between "aliasing in any way" (eg. a int pointer and a char pointer pointing to somewhere within the int) and "aliasing fully or not at all" (eg. either the same or a different cell in the same int array) So I'll call those four kinds: yes, no, maybe and aligned-maybe.
+2. A distinction between `unknown` (eg. function arguments) and `uninitialized` (local variables). When aligned-maybe-writing to a location with unknown value, it will stay so. When aligned-maybe-writing to a location with uninitialized value it can act as a certain write, because the only situation in which it matters (when it is read afterwards) necessitates the aligned-maybe-write to have written there of all places, as else it would be a read of uninitialized memory (UB).
+3. An aligned-maybe-write of the same value that's already known to be at a location doesn't clear that information.
+The improved tables are:
+```
+Aliasing  data[0].y data[1].y data[i].y
+data[0].y yes       no        aligned
+data[1].y no        yes       aligned
+data[2].y aligned   aligned   yes
+
+Knowledge data[0].y data[1].y data[i].y
+          uninit    uninit    uninit
+ init     0         --        0      // data[i].y is set because its old value was uninit,
+                                     // and data[0] is aligned with data[i]
+ init     0         0         0      // data[i].y is maintained because new value (0) matches old (0),
+                                     // and data[1] is aligned with data[i]
+```
+And indeed this time by the end knowledge of data[i].y being 0 is present at the end.
+
 ## 15 Oct 2019
 Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, and FPGAs can accelerate sparse matrix multiplications. Sounds exciting, so I spent this evening reading about matrix multiplications.
 
