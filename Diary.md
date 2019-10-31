@@ -50,17 +50,12 @@ Knowledge data[0].y data[1].y data[i].y
  init     0         --        --
  init     0         0         --
 ```
-If this was main memory it'd take an exhaustive check to see if for every value of `i` there's a corresponding write of 0. However, data is a local variable and, as in C, the source language considers reads of uninitialized memory to be undefined behavior (UB). It would be within its rights to compile
-```
-int data[10];
-data[i] = x;
-return data[j];
-```
-to `return x;` because that's what happens in the `i == j` scenario which is the only one that it has to consider because `i != j` would read uninitialized memory. With that, there are three improvements to make it all work:
+If this was main memory it'd take an exhaustive check to see if for every value of `i` there's a corresponding write of 0. However, `data` is a local variable and, as in C, the source language considers reads of uninitialized memory to be undefined behavior (UB). It would be within its rights to compile `int data[10]; data[i] = x; return data[j];` to `return x;` because that's what happens in the i==j scenario which is the only one that it has to consider because i!=j would read uninitialized memory. With that, there are three improvements to make it all work:
 
-1. A distinction in alias analysis is needed between "aliasing in any way" (eg. a int pointer and a char pointer pointing to somewhere within the int) and "aliasing fully or not at all" (eg. either the same or a different cell in the same int array) So I'll call those four kinds: yes, no, maybe and aligned-maybe.
+1. A distinction in alias analysis between "aliasing in any way" (eg. a int pointer and a char pointer pointing to somewhere within the int) and "aliasing fully or not at all" (eg. either the same or a different cell in the same int array). So I'll call those four kinds: yes, no, maybe and aligned-maybe.
 2. A distinction between `unknown` (eg. function arguments) and `uninitialized` (local variables). When aligned-maybe-writing to a location with unknown value, it will stay so. When aligned-maybe-writing to a location with uninitialized value it can act as a certain write, because the only situation in which it matters (when it is read afterwards) necessitates the aligned-maybe-write to have written there of all places, as else it would be a read of uninitialized memory (UB).
 3. An aligned-maybe-write of the same value that's already known to be at a location doesn't clear that information.
+
 The improved tables are:
 ```
 Aliasing  data[0].y data[1].y data[i].y
@@ -76,6 +71,9 @@ Knowledge data[0].y data[1].y data[i].y
                                      // and data[1] is aligned with data[i]
 ```
 And indeed this time by the end knowledge of data[i].y being 0 is present at the end.
+
+### Further reading
+to be written
 
 ## 15 Oct 2019
 Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, and FPGAs can accelerate sparse matrix multiplications. Sounds exciting, so I spent this evening reading about matrix multiplications.
