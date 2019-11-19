@@ -10,9 +10,18 @@ I'm very excited about differentiable rendering and hope I can get around to und
 
 ### Constraint Solving
 
-I made good progress on my Python implementation of a [constraint propagator](https://en.wikipedia.org/wiki/Local_consistency) the [cumulative constraint](https://sofdem.github.io/gccat/gccat/Ccumulative.html) based on [\[2\]](http://vilim.eu/petr/cpaior2009.pdf)/[\[3\]](http://vilim.eu/petr/cp2009.pdf). ([preview](https://gist.github.com/rrika/a6267ad57b9e4b2fabcb7a997418d003)) I also have [\[4\]](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf) on my reading list though, which uses time-tabling instead. Further I started to port my implementation to Coq and while extremely tedious I made some progress there too. ([preview](https://gist.github.com/rrika/127b6af95260dc50700d6f6325db8445))
+I made good progress on my Python implementation of a [constraint propagator](https://en.wikipedia.org/wiki/Local_consistency) for the [cumulative constraint](https://sofdem.github.io/gccat/gccat/Ccumulative.html) based on [\[2\]](http://vilim.eu/petr/cpaior2009.pdf)/[\[3\]](http://vilim.eu/petr/cp2009.pdf). ([preview](https://gist.github.com/rrika/a6267ad57b9e4b2fabcb7a997418d003)) I also have [\[4\]](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf) on my reading list though, which uses time-tabling instead. Further I started to port my implementation to Coq and while extremely tedious I made some progress there too. ([preview](https://gist.github.com/rrika/127b6af95260dc50700d6f6325db8445))
 
 I had this idea that it might be possible to extract (cumulative) scheduling problems from QSAT instances, if it's possible to factorize ∃othervars ∀time P(time, othervars) into a conjunction of comparison of a sum of comparisons, and the remainder of the formula (C > (if b1<t<e1 then c1 else 0) + (if b2<t<e2 then c2 else 0) + ... ∧ Q(time, othervars)).
+
+The reason I'm looking at all this though is that instruction scheduling problems are always in the back of my mind and [Unison](https://unison-code.github.io/publications.html) tries to tackle the problems of spilling, register allocation, coalescing, live range splitting, instruction scheduling, etc. by encoding them in [MiniZinc](https://www.minizinc.org/) (or interfacing directly with a constraint solver).
+
+In hindsight, I looked at the wrong constraint. I was interested in having minimal register pressure, but that aspect they use a [diffn](https://sofdem.github.io/gccat/gccat/Cdiffn.html) constraint, which make sure that rectangles representing the live ranges of the variables aren't overlapping. The cumulative constraint is instead used to encode that the execution units are a limited resource, which doesn't matter for my target as there's only one execution unit of each kind because the parallelism happens on a different level.<br/>
+It occurred to me when I realized that a live range has a fixed start time, but its end is the maximum of its users, but cumulative constraint propagators expect the length to be fixed while the wiggle room is what gets narrowed down. Well, I don't know if the no-overlap constraint is going to fare any better then. Maybe the lesson here is that propagators don't matter if you branch-and-bound in a smart way??
+
+That's the sneaky thing about the term "instruction scheduling for register pressure". Most scheduling assumes that an event is assigned a time and then a resource is consumed in a fixed range around that time. While register pressure spans between an value producer event and a group of value consumer events.
+
+Anyway, this is probably a good time to also revisit this [Scheduling and SAT](https://web.imt-atlantique.fr/x-info/cpaior-2012/uploads/slides%20master%20class/5-scheduling-Hebrard.pdf) slide deck.
 
 \[2\] [Max Energy Filtering Algorithm for Discrete
 Cumulative Resources](http://vilim.eu/petr/cpaior2009.pdf)<br/>
@@ -23,16 +32,53 @@ Filtering for the Cumulative Constraint](https://www.info.ucl.ac.be/~pschaus/ass
 
 ### Performance Regressions
 
-Something I've been thinking about work are performance regressions in our compile. While we do have charts they only show a sliding window over the past hundred commits, so once a regression falls off that window, we'll forget about it. The other problem is though that many times, bugs (eg. code erroneously removed) will result in suspiciously good performance. As there's a constant coming and going of bugs it's hard to tell what data points are legit.
+At work, I've been thinking about performance regressions in our compiler. While we do have charts of the its performance on a benchmark, they only show a sliding window over the past hundred commits, so once a regression falls off that window, we'll forget about it. The other problem is though that many times, bugs (eg. compiler erroneously removing code) will result in suspiciously good performance. As there's a constant coming and going of bugs it's hard to tell what data points are legitimate.
 
-So I was thinking, what if, similar to a CI system, some server (with human guidance) tried to rebase the fixes to earlier points in time to recalculate bad data-points, as well as record regression events and hold on to them until someone dismisses them. Maybe it's even possible to just determine a correction factor. If I do PCA on all the test runs to assign a short characteristic vector to every test, then at the boundary of good and bad commit do a least square to fit a projection that will give the old times based on the new times.
+So I was thinking, what if, similar to a CI system, some server (with human guidance) tried to rebase the fixes to earlier points in time to recalculate bad data-points, as well as record regression events and hold on to them until someone dismisses them. Maybe it's even possible to just determine a correction factor. If I do PCA on all the test runs to assign a short characteristic vector to every test, then at the boundary of good and bad commit do a least square to fit a projection, I can derive a custom correction factor for each test. My hope is that these vectors would characterize the tests like "is ALU-heavy", "has a lot of control flow", etc.
 
 ### FPGA
 
-I haven't gotten around to much. Since I was stuck at getting a PCIe connect last time, I decided to look at Lattice's example code, only to realize they only offer the equivalent of an object file for a critical part of the design. *flips table* Very tired of this. There's one last implementation I could try ([litepcie](https://github.com/enjoy-digital/litepcie)) but I avoided that first because unlike the first time it's never been attempted on an ecp5, and I'd have to port it myself.
+I haven't gotten around to much. Since I was stuck at getting a PCIe connect last time, I decided to look at Lattice's example code, only to realize they only offer the equivalent of an object file for a critical part of the design. *flips table* Very tired of this. There's one last implementation I could try ([litepcie](https://github.com/enjoy-digital/litepcie)) but I avoided that first because unlike the first time it's never been attempted on an ecp5, and I'd have to port it myself. Unrelatedly: I discovered [livehd](https://github.com/masc-ucsc/livehd) through GitHub yesterday and am curious what they currently offer.
 
-Meanwhile I'm still bothered by the fact that I get to run only one thing at a time. By now nextpnr has gained support both for [compiling partial designs](https://github.com/daveshah1/flow-examples/tree/master/out-of-context) as well as using them to [partially update](https://github.com/daveshah1/flow-examples/tree/master/ecp5-partial) the FPGA. I'm trying to come up with a nice abstraction for all this, to the point of convenience that GPU programmers currently have. That is, on the memory front mmap-ing or at least having a memcpy primitive, and being able to launch stuff without having to care about communication (which could be Ethernet or PCIe).
+### yvis
 
+I understand the problem space better than ever, and I'd be this close to having a preview release, but I have a bug somewhere and I don't have the tools to diagnose it. Funny really, to write 3D software and not have a 3D viewport to look around what the algorithm is doing. It seems to be underestimating visibility. "Explain why you have line of sight" is easy because you can let the program print the path it took from A to B. "Explain why you don't have line of sight" is harder because there's a million infeasible paths so which should it print debug info on? I might just try to do A* between two portals (based on their bounding boxes) to narrow it down. Aah, I'm not looking forward to it.
+
+Also, all the tricks I initially expected to gain me speed ups turned out to be infeasible or not that effective. Using linear programming for line-of-sight checks works but the two implementations I have (lpsolve, and my own implementation of Fourier-Motzkin elimination) fail or use excessive memory respectively, also, they don't actually remove too much (unless I have a bug somewhere). Using SAT-style clause-learning also turned out to be unnecessary as I realized that the kind of filtering happening in the algorithm subsumes their benefit while also being faster by using bit-vectors. (I'll have to explain this in more detail at some point.)
+But just replacing dense bit-vectors by sparse bit-vectors was a huge win. Tried to be too smart there, I guess.
+
+Until now I could only test on .bsp files I had the corresponding .prt to, but after reading the map compiler's source, I realized that it's entirely derived from the bsp-tree, so I can reconstruct it from there. I implemented that and tried it on some of the maps of Half-Life 2. Of course, it still looks broken.
+
+### CSS
+
+I read [CSS Minification via Constraint Solving](https://arxiv.org/abs/1812.02989). Imagine CSS source code as a [bipartite graph](https://en.wikipedia.org/wiki/Bipartite_graph) between selectors and attributes.
+```
+a, #n {
+  background-color: red;
+  font-size: 10pt;
+};
+```
+giving the edge list
+```
+a  -- background-color: red;
+#n -- background-color: red;
+a  -- font-size: 10pt;
+#n -- font-size: 10pt;
+```
+Then iteratively [bicliques](https://en.wikipedia.org/wiki/Complete_bipartite_graph) are removed from this graph again, weighted by the amount of letter they'd take, to form new rules for the output file. Things get more complicated because there are ordering constraints on the edges because:
+1. Later rules override earlier rules.
+2. Attributes that are not understood are ignored, so what was previously assigned matters.
+3. CSS has a concept of [specificity](https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity). (`div#test` is more specific than `div` regardless of order.)
+4. There are sibling selectors to deal with.
+
+Two edges `selector1 -- property: value1` and `selector2 -- property: value2` can always be reordered when their selectors never apply to the same element. That check is done by encoding each selector as an [automaton](https://en.wikipedia.org/wiki/Finite-state_machine) and checking if their intersection/product automaton has an accepting input. What should the input be though? For `<a> <b><c></c></b> <d><e></e><f></f></d> </a>`, the pre-order traversal is `a b c d e f` but an automaton to match `f` would be constructed to accept the sequence `a b d e f`, skipping `c` and only descending into nodes that contain the node to be matched (`a` and `d`).
+
+All in all, on their benchmarks this technique gives 3.79% reduction in file size of un-minified code and 4.70% on minified code.
+
+### On my reading list
+
+[A Survey of Compiler Testing](https://software-lab.org/publications/csur2019_compiler_testing.pdf)<br/>
+[CompCertM: CompCert with C-Assembly Linking and Lightweight Modular Verification](https://sf.snu.ac.kr/compcertm/)
 
 ## 30 Oct 2019
 The compiler I work on didn't simplify the data[i].y reads in this code:
@@ -105,11 +151,7 @@ Knowledge data[0].y data[1].y data[i].y
 ```
 And indeed this time by the end knowledge of data[i].y being 0 is present at the end.
 
-### Further reading
-to be written
-
 ## 15 Oct 2019
-Nextpnr uses HeAP, HeAP uses sparse matrix multiplication, and FPGAs can accelerate sparse matrix multiplications. Sounds exciting, so I spent this evening reading about matrix multiplications.
 
 At work I was trying to come up with a way to automatically detect morton encoding/decoding, or more specifically, when the user tries to double space the bits in a number, or the reverse.
 ```c
