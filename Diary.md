@@ -1,5 +1,38 @@
-
 Diary for the tech stuff I'm up to.
+
+## 19 Nov 2019
+
+### Rendering
+
+I'm very excited about differentiable rendering and hope I can get around to understanding and implementing [\[1\]](https://rgl.epfl.ch/publications/Loubet2019Reparameterizing) at some point. The source code for Mitsuba 2 should be released any minute now since SIGGRAPH is happening, though their underlying library for backpropagation, [enoki](https://github.com/mitsuba-renderer/enoki), has been public for a while. (I should get around to seeing what's new at SIGGRAPH.)
+
+\[1\] [Reparameterizing discontinuous integrands for differentiable rendering](https://rgl.epfl.ch/publications/Loubet2019Reparameterizing)
+
+### Constraint Solving
+
+I made good progress on my Python implementation of a [constraint propagator](https://en.wikipedia.org/wiki/Local_consistency) the [cumulative constraint](https://sofdem.github.io/gccat/gccat/Ccumulative.html) based on [\[2\]](http://vilim.eu/petr/cpaior2009.pdf)/[\[3\]](http://vilim.eu/petr/cp2009.pdf). ([preview](https://gist.github.com/rrika/a6267ad57b9e4b2fabcb7a997418d003)) I also have [\[4\]](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf) on my reading list though, which uses time-tabling instead. Further I started to port my implementation to Coq and while extremely tedious I made some progress there too. ([preview](https://gist.github.com/rrika/127b6af95260dc50700d6f6325db8445))
+
+I had this idea that it might be possible to extract (cumulative) scheduling problems from QSAT instances, if it's possible to factorize ∃othervars ∀time P(time, othervars) into a conjunction of comparison of a sum of comparisons, and the remainder of the formula (C > (if b1<t<e1 then c1 else 0) + (if b2<t<e2 then c2 else 0) + ... ∧ Q(time, othervars)).
+
+\[2\] [Max Energy Filtering Algorithm for Discrete
+Cumulative Resources](http://vilim.eu/petr/cpaior2009.pdf)<br/>
+\[3\] [Edge Finding Filtering Algorithm for Discrete
+Cumulative Resources in O(kn log n)](http://vilim.eu/petr/cp2009.pdf)<br/>
+\[4\] [Simple and Scalable Time-Table
+Filtering for the Cumulative Constraint](https://www.info.ucl.ac.be/~pschaus/assets/publi/cp2015_cumulative.pdf)
+
+### Performance Regressions
+
+Something I've been thinking about work are performance regressions in our compile. While we do have charts they only show a sliding window over the past hundred commits, so once a regression falls off that window, we'll forget about it. The other problem is though that many times, bugs (eg. code erroneously removed) will result in suspiciously good performance. As there's a constant coming and going of bugs it's hard to tell what data points are legit.
+
+So I was thinking, what if, similar to a CI system, some server (with human guidance) tried to rebase the fixes to earlier points in time to recalculate bad data-points, as well as record regression events and hold on to them until someone dismisses them. Maybe it's even possible to just determine a correction factor. If I do PCA on all the test runs to assign a short characteristic vector to every test, then at the boundary of good and bad commit do a least square to fit a projection that will give the old times based on the new times.
+
+### FPGA
+
+I haven't gotten around to much. Since I was stuck at getting a PCIe connect last time, I decided to look at Lattice's example code, only to realize they only offer the equivalent of an object file for a critical part of the design. *flips table* Very tired of this. There's one last implementation I could try ([litepcie](https://github.com/enjoy-digital/litepcie)) but I avoided that first because unlike the first time it's never been attempted on an ecp5, and I'd have to port it myself.
+
+Meanwhile I'm still bothered by the fact that I get to run only one thing at a time. By now nextpnr has gained support both for [compiling partial designs](https://github.com/daveshah1/flow-examples/tree/master/out-of-context) as well as using them to [partially update](https://github.com/daveshah1/flow-examples/tree/master/ecp5-partial) the FPGA. I'm trying to come up with a nice abstraction for all this, to the point of convenience that GPU programmers currently have. That is, on the memory front mmap-ing or at least having a memcpy primitive, and being able to launch stuff without having to care about communication (which could be Ethernet or PCIe).
+
 
 ## 30 Oct 2019
 The compiler I work on didn't simplify the data[i].y reads in this code:
